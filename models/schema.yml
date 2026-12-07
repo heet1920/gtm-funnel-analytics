@@ -1,0 +1,46 @@
+version: 2
+
+seeds:
+  - name: olist_marketing_qualified_leads
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: first_contact_date
+        tests: [not_null]
+  - name: olist_closed_deals
+    columns:
+      - name: mql_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('olist_marketing_qualified_leads')
+                field: mql_id
+
+models:
+  - name: stg_mqls
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: origin
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [organic_search, paid_search, social, unknown, direct_traffic, email,
+                         referral, other, display, other_publicities]
+  - name: stg_closed_deals
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: won_date
+        tests: [not_null]
+  - name: fct_leads
+    description: One row per MQL with its deal outcome.
+    columns:
+      - name: mql_id
+        tests: [unique, not_null]
+      - name: days_to_close
+        tests:
+          - non_negative

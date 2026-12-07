@@ -1,0 +1,10 @@
+lead_type,deals_won,share_pct,median_days_to_close
+online_medium,332,39.4,12.0
+online_big,126,15.0,13.0
+industry,123,14.6,15.0
+offline,104,12.4,16.0
+online_small,77,9.1,17.0
+online_beginner,57,6.8,13.0
+online_top,14,1.7,6.0
+unknown,6,0.7,27.0
+other,3,0.4,260.0

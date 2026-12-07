@@ -1,0 +1,42 @@
+name: gtm_funnel
+version: "1.0.0"
+config-version: 2
+profile: gtm_funnel
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+seeds:
+  gtm_funnel:
+    +schema: raw
+    olist_marketing_qualified_leads:
+      +column_types:
+        mql_id: varchar
+        first_contact_date: date
+        landing_page_id: varchar
+        origin: varchar
+    olist_closed_deals:
+      +column_types:
+        mql_id: varchar
+        seller_id: varchar
+        sdr_id: varchar
+        sr_id: varchar
+        won_date: timestamp
+        business_segment: varchar
+        lead_type: varchar
+        lead_behaviour_profile: varchar
+        has_company: boolean
+        has_gtin: boolean
+        average_stock: varchar
+        business_type: varchar
+        declared_product_catalog_size: double
+        declared_monthly_revenue: double
+
+models:
+  gtm_funnel:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

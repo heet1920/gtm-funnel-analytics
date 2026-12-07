@@ -1,0 +1,9 @@
+select
+    lead_type,
+    count(*)                                              as deals_won,
+    round(100.0 * count(*) / sum(count(*)) over (), 1)    as share_pct,
+    median(days_to_close)                                 as median_days_to_close
+from {{ ref('fct_leads') }}
+where is_won
+group by lead_type
+order by deals_won desc

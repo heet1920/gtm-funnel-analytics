@@ -1,0 +1,7 @@
+target/
+dbt_packages/
+logs/
+*.duckdb
+__pycache__/
+.ipynb_checkpoints/
+.env
