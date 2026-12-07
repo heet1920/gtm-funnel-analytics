@@ -1,11 +1,14 @@
 # Olist GTM Funnel Analytics
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Dashboard-blue?style=for-the-badge)](https://heet1920.github.io/gtm-funnel-analytics/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/heet1920/gtm-funnel-analytics/blob/main/notebooks/run_in_colab.ipynb)
+
 This project analyzes a real go-to-market funnel: 8,000 marketing-qualified leads (MQLs) from Olist, a Brazilian e-commerce marketplace that signs up sellers. It traces which leads became closed deals, how fast they closed, and which channels, landing pages and sales reps drove the results.
 
 The SQL is built and tested in **dbt** on **DuckDB**. Python exports the results to an HTML dashboard and to Tableau-ready CSVs.
 
-- **Live interactive dashboard:** `https://heet1920.github.io/gtm-funnel-analytics/`. Filter by channel, lead month or landing page, click any bar or row to drill in, and use the what-if tool to estimate the effect of shifting leads between channels. All filtering runs in the browser on the full 8,000-lead table.
-- **Tableau Public:** *(add your link here once published; see `tableau/TABLEAU_GUIDE.md`)*
+- **Live interactive dashboard:** [View live demo →](https://heet1920.github.io/gtm-funnel-analytics/). Filter by channel, lead month or landing page, click any bar or row to drill in, and use the what-if tool to estimate the effect of shifting leads between channels. All filtering runs in the browser on the full 8,000-lead table.
+- **Tableau:** load `outputs/fct_leads.csv` into Tableau Public. Steps are in [tableau/TABLEAU_GUIDE.md](tableau/TABLEAU_GUIDE.md).
 
 ## Key findings
 
